@@ -1,0 +1,24 @@
+{
+  "name": "bytecity-night-watch",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": "20.x" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').copyFileSync('src/rules/keywords.txt', 'dist/src/rules/keywords.txt')\"",
+    "start": "node dist/src/server.js",
+    "test": "npm run build && node --test dist/test/night-watch.test.js",
+    "replay": "npm run build && node dist/test/replay.js",
+    "fuzz": "npm run build && node dist/test/fuzz.js",
+    "test:framework": "npm run build && node --test dist/test/eval/framework.test.js",
+    "test:all": "npm run build && node dist/test/eval/cli.js run",
+    "test:category": "npm run build && node dist/test/eval/cli.js run",
+    "test:case": "npm run build && node dist/test/eval/cli.js run",
+    "test:night0": "npm run build && node dist/test/eval/cli.js run --category night0",
+    "test:concurrency": "npm run build && node dist/test/eval/cli.js run --category concurrency",
+    "test:stress": "npm run build && node dist/test/eval/cli.js run --category stress",
+    "datasets:validate": "npm run build && node dist/test/eval/cli.js validate",
+    "test:report": "npm run build && node dist/test/eval/cli.js report"
+  },
+  "dependencies": { "fastify": "^5.6.2" },
+  "devDependencies": { "@types/node": "^20.19.0", "typescript": "~5.9.3" }
+}
