@@ -6,6 +6,7 @@ export function createServer() {
   const server = Fastify({ logger: { level: 'error' } });
   server.removeAllContentTypeParsers();
   server.addContentTypeParser('*', { parseAs: 'string' }, (_request, body, done) => done(null, body));
+  server.get('/', async () => ({ status: 'ok' }));
   server.get('/health', async () => ({ status: 'ok' }));
   server.post('/decide', async (request, reply) => {
     try {
