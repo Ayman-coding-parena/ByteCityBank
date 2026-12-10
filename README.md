@@ -1,5 +1,5 @@
 # Night Watch — Real-Time Transaction Risk & Fraud Decision Engine
-
+ 
 **Event:** Byte City — AI Hackathon (Mission 01: Online Preliminary Round)  
 **Host:** Department of CSE, RUET (RUET CSE Fest 2K27)  
 **Architecture:** Single-process, in-memory deterministic banking ledger + natural-language rule compiler & evaluator
